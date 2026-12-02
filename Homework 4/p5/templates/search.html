@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Comments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <h1>Search Comments</h1>
+        <section class="panel">
+            <h2>Search by author, words, or hashtags</h2>
+            <form action="{{ url_for('search') }}" method="get" class="search-form">
+                <label for="author">Author</label>
+                <input id="author" name="author" type="text" value="{{ author_query }}">
+
+                <label for="words">Words in comment</label>
+                <input id="words" name="words" type="text" value="{{ words_query }}">
+
+                <label for="hashtags">Hashtags</label>
+                <input id="hashtags" name="hashtags" type="text"
+                       value="{{ hashtag_query }}">
+
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Matching comments</h2>
+            {% if comments %}
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Author</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Time</th>
+                                <th scope="col">Comment</th>
+                                <th scope="col">Hashtags</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in comments %}
+                                <tr>
+                                    <td>{{ item.author }}</td>
+                                    <td>{{ item.date }}</td>
+                                    <td>{{ item.time }}</td>
+                                    <td class="comment-text">{{ item.comment }}</td>
+                                    <td>{{ item.hashtags }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>No comments match those search fields.</p>
+            {% endif %}
+        </section>
+
+        <p><a href="{{ url_for('index') }}">Back to the main page</a></p>
+        <footer>Timothy Page</footer>
+    </main>
+</body>
+</html>

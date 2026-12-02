@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comment Board</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <h1>Comment Board</h1>
+        <p>Share a comment with the class.</p>
+
+        <section class="panel">
+            <h2>Write a comment</h2>
+            {% if error %}
+                <p class="error" role="alert">{{ error }}</p>
+            {% endif %}
+            <form action="{{ url_for('index') }}" method="post">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text"
+                       value="{{ username }}" maxlength="80" required>
+
+                <label for="comment">Comment</label>
+                <textarea id="comment" name="comment" rows="4"
+                          maxlength="2000" required>{{ draft_comment }}</textarea>
+
+                <label for="hashtags">Hashtags (separate with commas or spaces)</label>
+                <input id="hashtags" name="hashtags" type="text"
+                       value="{{ draft_hashtags }}" placeholder="#flask, #homework">
+
+                <button type="submit">Post comment</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Find comments</h2>
+            <form action="{{ url_for('search') }}" method="get" class="search-form">
+                <label for="author">Author</label>
+                <input id="author" name="author" type="text">
+
+                <label for="words">Words in comment</label>
+                <input id="words" name="words" type="text">
+
+                <label for="search-hashtags">Hashtags</label>
+                <input id="search-hashtags" name="hashtags" type="text"
+                       placeholder="#flask">
+
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>All comments</h2>
+            {% if comments %}
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Author</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Time</th>
+                                <th scope="col">Comment</th>
+                                <th scope="col">Hashtags</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in comments %}
+                                <tr>
+                                    <td>{{ item.author }}</td>
+                                    <td>{{ item.date }}</td>
+                                    <td>{{ item.time }}</td>
+                                    <td class="comment-text">{{ item.comment }}</td>
+                                    <td>{{ item.hashtags }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>No comments yet. Be the first to post!</p>
+            {% endif %}
+        </section>
+
+        <footer>Timothy Page</footer>
+    </main>
+</body>
+</html>
